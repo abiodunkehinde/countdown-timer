@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Countdown</title>
+  <style>
+    body { background: #e74c3c; color: white; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .countdown { font-size: 3em; font-family: monospace; }
+    input { padding: 10px; margin: 10px; border-radius: 8px; }
+    button { padding: 10px 20px; background: white; color: #e74c3c; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Countdown Timer</h2>
+  <input type="number" id="mins" placeholder="Minutes" min="0">
+  <button onclick="startCountdown()">Start</button>
+  <div class="countdown" id="timer">00:00</div>
+  <script>
+    let countdown;
+    function startCountdown() {
+      clearInterval(countdown);
+      let seconds = (parseInt(document.getElementById('mins').value) || 0) * 60;
+      countdown = setInterval(() => {
+        if(seconds <= 0) { clearInterval(countdown); alert('Time up!'); return; }
+        seconds--;
+        const m = Math.floor(seconds/60).toString().padStart(2,'0');
+        const s = (seconds%60).toString().padStart(2,'0');
+        document.getElementById('timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
